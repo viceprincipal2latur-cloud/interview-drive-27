@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podar International School - Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7B2D8E;
+            --primary-dark: #5a1f68;
+            --secondary: #0066B2;
+            --accent: #d4af37;
+            --accent-light: #f4e4b8;
+            --bg: #faf8f5;
+            --surface: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #666666;
+            --border: #e0ddd6;
+            --success: #2d7a4f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 3px solid var(--primary);
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem;
+        }
+
+        .school-name {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .event-name {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        .registration-card {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 2px solid var(--border);
+            width: 100%;
+        }
+
+        .registration-card h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .registration-card > p {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .info-box {
+            background: #e0f2fe;
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .section-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 2rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        label .required {
+            color: #dc2626;
+        }
+
+        input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.75rem;
+            cursor: pointer;
+        }
+
+        .checkbox-item.checked {
+            border-color: var(--primary);
+            background: #e8f5e9;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(123, 45, 142, 0.3);
+        }
+
+        .btn:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .registration-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .registration-card h1 {
+                font-size: 1.5rem;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-section">
+                <img src="logo.jpeg" alt="Logo" width="100">
+                <div class="school-name">PODAR INTERNATIONAL SCHOOL</div>
+                <div class="event-name">Interview Drive - 2027</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="registration-card">
+            <h1>Candidate Registration</h1>
+            <p>Please fill in your complete details to proceed with the recruitment process</p>
+
+            <div class="info-box">
+                ℹ️ After registration, you will receive a unique token number. <strong>Write it on paper and take a screenshot.</strong>
+            </div>
+
+            <form id="registrationForm">
+                <!-- Personal Information -->
+                <div class="section-title">📋 Personal Information</div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="candidateName">Name of the Candidate <span class="required">*</span></label>
+                        <input type="text" id="candidateName" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candidateEmail">Email Address <span class="required">*</span></label>
+                        <input type="email" id="candidateEmail" required placeholder="your.email@example.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="candidatePhone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="candidatePhone" required placeholder="10-digit mobile number" pattern="[0-9]{10}">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="photoInput">Your photograph (portrait) <span class="required">*</span></label>
+                    <input type="file" id="photoInput" accept="image/*">
+                    <canvas id="photoCanvas" width="600" height="800" style="width:180px;height:240px;border:1px solid var(--border);display:block;margin:8px 0"></canvas>
+                    <label for="photoPos">Slide to centre your face</label>
+                    <input type="range" id="photoPos" min="0" max="100" value="50">
+                </div>
+
+                <!-- Educational Qualification -->
+                <div class="section-title">🎓 Educational Qualification</div>
+
+                <div class="form-group">
+                    <label>Educational Qualification <span class="required">*</span></label>
+                    <div class="checkbox-group" id="educationQualification">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="education" value="B.Sc">
+                            <span>B.Sc</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="education" value="B.A.">
+                            <span>B.A.</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="education" value="B.Com">
+                            <span>B.Com</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="education" value="M.Sc">
+                            <span>M.Sc</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="education" value="M.A.">
+                            <span>M.A.</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="education" value="M.Com">
+                            <span>M.Com</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="education" value="B.E.">
+                            <span>B.E.</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="education" value="B.Tech">
+                            <span>B.Tech</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="education" value="M.E.">
+                            <span>M.E.</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="education" value="M.Tech">
+                            <span>M.Tech</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="education" value="Other">
+                            <span>Other</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Subjects in Graduation <span class="required">*</span></label>
+                    <div class="checkbox-group" id="graduationSubjects">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="gradSubject" value="English">
+                            <span>English</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="gradSubject" value="Hindi">
+                            <span>Hindi</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="gradSubject" value="Mathematics">
+                            <span>Mathematics</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="gradSubject" value="Science">
+                            <span>Science</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="gradSubject" value="Physics">
+                            <span>Physics</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="gradSubject" value="Chemistry">
+                            <span>Chemistry</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="gradSubject" value="Biology">
+                            <span>Biology</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="gradSubject" value="Social Science">
+                            <span>Social Science</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="gradSubject" value="Computer">
+                            <span>Computer</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="gradSubject" value="Other">
+                            <span>Other</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="professionalQualification">Professional Qualification <span class="required">*</span></label>
+                        <select id="professionalQualification" required>
+                            <option value="">-- Select --</option>
+                            <option value="D.Ed">D.Ed</option>
+                            <option value="B.Ed">B.Ed</option>
+                            <option value="M.Ed">M.Ed</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teachingExperience">Teaching Experience (In years) <span class="required">*</span></label>
+                        <select id="teachingExperience" required>
+                            <option value="">-- Select --</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="More than 7">More than 7</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Employment Details -->
+                <div class="section-title">💼 Employment Details</div>
+
+                <div class="form-group">
+                    <label for="currentOrganization">Currently Working With (Organization/Institute/School)</label>
+                    <input type="text" id="currentOrganization" placeholder="Enter current organization name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="currentSalary">Current Salary (Per Month)</label>
+                        <input type="number" id="currentSalary" placeholder="Enter amount in ₹">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expectedSalary">Expected Salary (Per Month)</label>
+                        <input type="number" id="expectedSalary" placeholder="Enter expected amount in ₹">
+                    </div>
+                </div>
+
+                <!-- Post Applied -->
+                <div class="section-title">📌 Position & Location</div>
+
+                <div class="form-group">
+                    <label for="postApplied">Post Applied For <span class="required">*</span></label>
+                    <select id="postApplied" required>
+                        <option value="">-- Select Position --</option>
+                        <optgroup label="PRT Level (Primary Teacher)">
+                            <option value="PRT English">PRT English</option>
+                            <option value="PRT Maths">PRT Maths</option>
+                            <option value="PRT EVS">PRT EVS</option>
+                            <option value="PRT Computer">PRT Computer</option>
+                            <option value="PRT Marathi">PRT Marathi</option>
+                            <option value="PRT Hindi">PRT Hindi</option>
+                        </optgroup>
+                        <optgroup label="TGT Level (Trained Graduate Teacher)">
+                            <option value="TGT English">TGT English</option>
+                            <option value="TGT Maths">TGT Maths</option>
+                            <option value="TGT Science">TGT Science</option>
+                            <option value="TGT Biology">TGT Biology</option>
+                            <option value="TGT Chemistry">TGT Chemistry</option>
+                            <option value="TGT Physics">TGT Physics</option>
+                            <option value="TGT Computer">TGT Computer</option>
+                            <option value="TGT Social Science">TGT Social Science</option>
+                            <option value="TGT Marathi">TGT Marathi</option>
+                            <option value="TGT Hindi">TGT Hindi</option>
+                        </optgroup>
+                        <optgroup label="Other Positions">
+                            <option value="Pre Primary">Pre Primary</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Art">Art</option>
+                            <option value="Music">Music</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Library">Library</option>
+                            <option value="Accountant">Accountant</option>
+                            <option value="Other">Other</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Location Preference <span class="required">*</span></label>
+                    <div class="checkbox-group" id="locationPreference">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="location" value="Dharashiv">
+                            <span>Dharashiv</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="location" value="Ausa">
+                            <span>Ausa</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="location" value="Latur Katpur">
+                            <span>Latur Katpur</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="location" value="Latur Khadgaon">
+                            <span>Latur Khadgaon</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">Complete Registration</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Checkbox highlighting
+        document.querySelectorAll('.checkbox-item input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    this.closest('.checkbox-item').classList.add('checked');
+                } else {
+                    this.closest('.checkbox-item').classList.remove('checked');
+                }
+            });
+        });
+        let photoImg = null;
+        function drawPhoto() {
+            if (!photoImg) return;
+            const c = document.getElementById('photoCanvas'), p = document.getElementById('photoPos').value / 100;
+            const k = Math.max(600 / photoImg.width, 800 / photoImg.height);
+            const w = photoImg.width * k, h = photoImg.height * k;
+            c.getContext('2d').drawImage(photoImg, (600 - w) * p, (800 - h) * p, w, h);
+        }
+        document.getElementById('photoPos').addEventListener('input', drawPhoto);
+        document.getElementById('photoInput').addEventListener('change', e => {
+            photoImg = null;
+            const file = e.target.files[0];
+            if (!file) return;
+            const img = new Image();
+            img.onload = () => { photoImg = img; drawPhoto(); };
+            img.onerror = () => alert('This photo could not be read. Please choose a JPG or PNG.');
+            img.src = URL.createObjectURL(file);
+        });
+
+        function getCheckedValues(name) {
+            const checked = document.querySelectorAll(`input[name="${name}"]:checked`);
+            return Array.from(checked).map(cb => cb.value).join(', ');
+        }
+
+        function getTestLevel(post) {
+            if (post.startsWith('PRT')) return 'PRT';
+            if (post.startsWith('TGT')) return 'TGT';
+            return 'Non-Teaching';
+        }
+
+        function isSubjectTeacher(post) {
+            return post.startsWith('PRT') || post.startsWith('TGT');
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Validate at least one checkbox is selected for each group
+            const education = getCheckedValues('education');
+            const gradSubjects = getCheckedValues('gradSubject');
+            const locations = getCheckedValues('location');
+
+            if (!education) {
+                alert('Please select at least one Educational Qualification');
+                return;
+            }
+
+            if (!gradSubjects) {
+                alert('Please select at least one Graduation Subject');
+                return;
+            }
+
+            if (!locations) {
+                alert('Please select at least one Location Preference');
+                return;
+            }
+
+            const name = document.getElementById('candidateName').value;
+            const email = document.getElementById('candidateEmail').value;
+            const phone = document.getElementById('candidatePhone').value;
+            const professionalQualification = document.getElementById('professionalQualification').value;
+            const teachingExperience = document.getElementById('teachingExperience').value;
+            const currentOrganization = document.getElementById('currentOrganization').value;
+            const currentSalary = document.getElementById('currentSalary').value;
+            const expectedSalary = document.getElementById('expectedSalary').value;
+            const postApplied = document.getElementById('postApplied').value;
+
+            if (!photoImg) { alert('Please add your photograph'); return; }
+            const testLevel = getTestLevel(postApplied);
+            const requiresExam = isSubjectTeacher(postApplied);
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Generating Token...';
+
+
+            const registrationData = {
+                timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+                action: 'register',
+                photo: document.getElementById('photoCanvas').toDataURL('image/jpeg', 0.85),
+                name: name,
+                email: email,
+                phone: phone,
+                educationalQualification: education,
+                graduationSubjects: gradSubjects,
+                professionalQualification: professionalQualification,
+                teachingExperience: teachingExperience,
+                currentOrganization: currentOrganization,
+                currentSalary: currentSalary,
+                expectedSalary: expectedSalary,
+                postApplied: postApplied,
+                locationPreference: locations,
+                testLevel: testLevel,
+                requiresExam: requiresExam
+            };
+
+            sendToGoogleSheets(registrationData);
+        });
+
+        async function sendToGoogleSheets(data) {
+            try {
+                const res = await fetch('https://script.google.com/macros/s/AKfycbyS5DnMBkpyvLr5f0AeJBH-Qp8Bpo1CR1kP1ltnUBLrqTa5-2KqB4lm1gD0kkvF2eBbIw/exec', { method: 'POST', body: JSON.stringify(data) });
+                const out = await res.json();
+                if (!out.token) throw new Error(out.error);
+                localStorage.setItem('candidateToken', out.token);
+                localStorage.setItem('candidateName', data.name);
+                localStorage.setItem('candidatePost', data.postApplied);
+                localStorage.setItem('requiresExam', data.requiresExam);
+                showSuccessPage(out.token, data.name, data.postApplied, data.requiresExam);
+            } catch (err) {
+                alert('Registration could not be confirmed. Please see the registration desk before trying again.');
+                const btn = document.getElementById('submitBtn');
+                btn.disabled = false;
+                btn.textContent = 'Complete Registration';
+            }
+        }
+
+        function showSuccessPage(token, name, post, requiresExam) {
+            document.getElementById('registrationForm').style.display = 'none';
+            document.querySelector('.info-box').style.display = 'none';
+            
+            const nextSteps = requiresExam 
+                ? `
+                    <li>Keep paper and phone with you</li>
+                    <li>First proceed to <strong>Screening Hall</strong></li>
+                    <li>Then proceed to the <strong>Online Exam Hall (Room No. 17)</strong></li>
+                    <li>After exam, go to <strong>Demo Teaching Hall</strong></li>
+                    <li>Final interview with panel</li>
+                `
+                : `
+                    <li>Keep paper and phone with you</li>
+                    <li>Proceed directly to <strong>Interview Room</strong></li>
+                    <li>Present your token number when called</li>
+                `;
+
+            const successHTML = `
+                <div style="text-align: center; padding: 2rem 0;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+                    <h2 style="color: var(--success); font-family: 'Crimson Pro', serif; font-size: 2rem; margin-bottom: 1rem;">
+                        Registration Successful!
+                    </h2>
+                    
+                    <div style="background: linear-gradient(135deg, var(--primary), var(--success)); color: white; padding: 2.5rem; border-radius: 16px; margin: 2rem 0; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
+                        <div style="font-size: 0.875rem; margin-bottom: 0.5rem; opacity: 0.9;">YOUR TOKEN NUMBER</div>
+                        <div style="font-size: 3.5rem; font-weight: 700; font-family: 'Crimson Pro', serif; letter-spacing: 4px; margin-bottom: 1rem;">
+                            ${token}
+                        </div>
+                        <div style="font-size: 1rem; opacity: 0.95;">
+                            Candidate: ${name}
+                        </div>
+                        <div style="font-size: 1rem; opacity: 0.95;">
+                            Position: ${post}
+                        </div>
+                    </div>
+
+                    <div style="background: #fee2e2; border: 3px solid #dc2626; border-radius: 12px; padding: 2rem; margin: 2rem 0; text-align: left;">
+                        <h3 style="color: #dc2626; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem;">
+                            <span style="font-size: 2rem;">⚠️</span>
+                            <span>MANDATORY - Save Your Token Number!</span>
+                        </h3>
+                        <div style="background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid #dc2626;">
+                            <h4 style="color: #dc2626; margin-bottom: 1rem; font-size: 1.2rem;">✍️ WRITE DOWN on Paper</h4>
+                            <ul style="list-style: none; padding: 0; margin-bottom: 1.5rem;">
+                                <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative; font-size: 1.1rem;">
+                                    <span style="position: absolute; left: 0; color: #dc2626; font-weight: bold;">✓</span>
+                                    <strong>Write your token number on paper RIGHT NOW</strong>
+                                </li>
+                                <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative; font-size: 1.1rem;">
+                                    <span style="position: absolute; left: 0; color: #dc2626; font-weight: bold;">✓</span>
+                                    <strong>Keep the paper with you at all times</strong>
+                                </li>
+                            </ul>
+                            
+                            <h4 style="color: #0284c7; margin-bottom: 1rem; font-size: 1.2rem;">📸 TAKE SCREENSHOT</h4>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative; font-size: 1.1rem;">
+                                    <span style="position: absolute; left: 0; color: #0284c7; font-weight: bold;">✓</span>
+                                    <strong>Take a screenshot of this page</strong>
+                                </li>
+                                <li style="padding-left: 1.5rem; position: relative; font-size: 1.1rem;">
+                                    <span style="position: absolute; left: 0; color: #0284c7; font-weight: bold;">✓</span>
+                                    <strong>Save it to your phone for backup</strong>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--accent-light); border-left: 4px solid var(--accent); padding: 1.5rem; border-radius: 8px; margin: 2rem 0; text-align: left;">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.2rem;">📋 Next Steps</h4>
+                        <ol style="margin-left: 1rem; font-size: 1.05rem;">
+                            <li style="margin-bottom: 0.75rem;"><strong>Write your token number on paper</strong> (MANDATORY)</li>
+                            <li style="margin-bottom: 0.75rem;">Take a screenshot for backup</li>
+                            ${nextSteps}
+                        </ol>
+                    </div>
+                </div>
+            `;
+
+            document.querySelector('.registration-card').innerHTML = successHTML;
+        }
+    </script>
+</body>
+</html>

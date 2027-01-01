@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podar Interview Panel</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#eee;color:#222;margin:0;padding:12px}
+.bar{max-width:794px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:8px}
+input,button,textarea{font:inherit;padding:8px;border:1px solid #bbb;border-radius:5px}
+button{cursor:pointer;background:#7B2D8E;color:#fff}
+[hidden]{display:none!important}
+#sheet{background:#fff;max-width:794px;margin:auto;padding:28px 34px;font-size:12px;line-height:1.35}
+header{display:flex;align-items:center;gap:14px;border-bottom:3px solid #7B2D8E;padding-bottom:10px}
+header img#logo{height:62px}
+header div{flex:1}
+h1{font-size:18px;margin:0 0 4px;color:#7B2D8E}
+#photo{width:96px;height:128px;border:1px solid #999}
+h2{font-size:12.5px;margin:10px 0 4px;padding:4px 8px;background:#f1e8f4;color:#5a1f68}
+.two{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+.two p{margin:0;padding:3px 0;border-bottom:1px solid #e5e5e5;display:flex;gap:8px;word-break:break-word}
+.two span{width:112px;flex:none;color:#666}
+table{width:100%;border-collapse:collapse}
+td{border:1px solid #ccc;padding:3px 8px}
+td+td{text-align:center;width:70px}
+tr.total{background:#fff3c4;font-weight:bold}
+#grand{margin:8px 0 0;padding:6px 8px;background:#dcf2e3;font-weight:bold;font-size:14px;text-align:right}
+.box{border:1px solid #ccc;padding:6px 8px;min-height:38px;white-space:pre-wrap;word-break:break-word}
+textarea{width:100%;min-height:70px}
+.d{display:flex;gap:10px;margin:10px 0}
+.d button{flex:1;background:#fff;color:#222;border:2px solid;font-weight:bold}
+.d [data-v="Selected"]{border-color:#15803d}.d [data-v="On hold"]{border-color:#ca8a04}.d [data-v="Rejected"]{border-color:#dc2626}
+.d .on[data-v="Selected"]{background:#bbf7d0}.d .on[data-v="On hold"]{background:#fef08a}.d .on[data-v="Rejected"]{background:#fecaca}
+.sign{display:flex;justify-content:space-between;margin-top:34px}
+.sign div{border-top:1px solid #333;padding-top:4px;min-width:200px;text-align:center}
+.print{position:absolute;left:-10000px;top:0;width:794px}
+@media(max-width:600px){#sheet{padding:12px}.two{grid-template-columns:1fr}.print .two{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><input id="pin" type="password" placeholder="Panel PIN"><input id="who" placeholder="Your name"><input id="token" placeholder="Token, e.g. PISL2027111"><button id="open">Open candidate</button></div>
+<p class="bar" id="msg" role="status"></p>
+<div id="card" hidden>
+  <div id="sheet">
+    <header>
+      <img id="logo" src="logo.jpeg" alt="School logo">
+      <div><h1>Podar International School, Latur (Khadgaon)</h1><b>Teacher Recruitment 2027: Interview Evaluation</b><br><span id="title"></span></div>
+      <img id="photo" alt="Candidate photo">
+    </header>
+    <h2>Personal details</h2><div class="two" id="personal"></div>
+    <h2>Qualification and experience</h2><div class="two" id="study"></div>
+    <h2>Employment and application</h2><div class="two" id="job"></div>
+    <div class="two">
+      <div><h2>Written examination</h2><table id="exam"></table></div>
+      <div><h2>Demo teaching</h2><table id="demo"></table></div>
+    </div>
+    <div id="grand"></div>
+    <h2>Demo remarks</h2><div class="box" id="demoRemarks"></div>
+    <div id="prevBox"><h2>Earlier panel remarks</h2><div class="box" id="prev"></div></div>
+    <h2>Panel remarks</h2><textarea id="remarks" aria-label="Panel remarks"></textarea>
+    <div class="d"><button data-v="Selected">Selected</button><button data-v="On hold">On hold</button><button data-v="Rejected">Rejected</button></div>
+    <div class="sign"><div id="signed">Panellist</div><div>Principal</div></div>
+  </div>
+  <div class="bar" style="margin-top:10px"><button id="submit">Submit evaluation</button><button id="pdf">Save as PDF</button></div>
+</div>
+<script>
+const URL_ = 'https://script.google.com/macros/s/AKfycbyS5DnMBkpyvLr5f0AeJBH-Qp8Bpo1CR1kP1ltnUBLrqTa5-2KqB4lm1gD0kkvF2eBbIw/exec';
+const $ = id => document.getElementById(id);
+const choices = document.querySelectorAll('.d button');
+let token = '', decision = '';
+async function call(data) {
+  const r = await fetch(URL_, { method: 'POST', body: JSON.stringify({ ...data, pin: $('pin').value }) });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j;
+}
+function choose(v) {
+  decision = v;
+  choices.forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-pressed', b.dataset.v === v); });
+}
+choices.forEach(b => b.onclick = () => choose(b.dataset.v));
+function add(parent, tag, text) { const el = parent.appendChild(document.createElement(tag)); el.textContent = text; return el; }
+function show(f) {
+  const val = k => f[k] ?? '-';
+  const pairs = (id, list) => { $(id).textContent = ''; list.forEach(([label, key]) => { const p = add($(id), 'p', ''); add(p, 'span', label); add(p, 'b', val(key)); }); };
+  pairs('personal', [['Name','Candidate Name'],['Token','Token Number'],['Phone','Phone'],['Email','Email']]);
+  pairs('study', [['Qualification','Educational Qualification'],['Subjects','Graduation Subjects'],['Professional','Professional Qualification'],['Experience (years)','Teaching Experience (Years)']]);
+  pairs('job', [['Post applied','Post Applied For'],['Location','Location Preference'],['Working with','Currently Working With'],['Registered on','Timestamp'],['Current salary','Current Salary (Per Month)'],['Expected salary','Expected Salary (Per Month)']]);
+  const marks = (id, list, totalKey, max) => {
+    $(id).textContent = '';
+    list.forEach(([label, key, m]) => { const r = $(id).insertRow(); add(r, 'td', label); add(r, 'td', val(key) + ' / ' + m); });
+    const r = $(id).insertRow(); r.className = 'total'; add(r, 'td', 'Total'); add(r, 'td', val(totalKey) + ' / ' + max);
+  };
+  marks('exam', [['Basic English','Basic English Score (/10)',10],['Computer knowledge','Computer Knowledge Score (/5)',5],['Classroom management','Classroom Management Score (/5)',5],['Subject aptitude','Subject Aptitude Score (/20)',20]], 'Total Exam Score (/40)', 40);
+  marks('demo', [['Language quality','Language Quality (/5)',5],['Subject content','Subject Content (/5)',5],['Presentation','Presentation (/5)',5],['Confidence','Confidence (/5)',5]], 'Total Demo Score (/20)', 20);
+  $('grand').textContent = 'Grand total: ' + val('Grand Total (/60)') + ' / 60';
+  $('demoRemarks').textContent = val('Demo Remarks');
+}
+$('open').onclick = async () => {
+  $('msg').textContent = 'Loading…'; $('card').hidden = true; $('open').disabled = true;
+  try {
+    const t = $('token').value.trim().toUpperCase();
+    const j = await call({ action: 'get', token: t });
+    token = t;
+    show(j.fields);
+    $('photo').hidden = !j.photo; $('photo').src = j.photo || '';
+    $('prevBox').hidden = !j.previous.length; $('prev').textContent = j.previous.join('\n');
+    $('title').textContent = 'Token ' + token;
+    $('remarks').value = ''; $('signed').textContent = 'Panellist'; choose(''); $('submit').disabled = false;
+    $('card').hidden = false; $('msg').textContent = '';
+  } catch (e) { $('msg').textContent = e.message; }
+  $('open').disabled = false;
+};
+$('submit').onclick = async () => {
+  if (!$('who').value.trim() || !decision) { $('msg').textContent = 'Enter your name and choose a decision.'; return; }
+  $('submit').disabled = true; $('msg').textContent = 'Saving…';
+  try {
+    await call({ action: 'save', token, panellist: $('who').value, decision, remarks: $('remarks').value });
+    $('signed').textContent = 'Panellist: ' + $('who').value;
+    $('msg').textContent = 'Evaluation submitted. You can now save the PDF.';
+  } catch (e) { $('msg').textContent = e.message; $('submit').disabled = false; }
+};
+$('pdf').onclick = async () => {
+  const copy = $('sheet').cloneNode(true);
+  copy.classList.add('print');
+  const box = document.createElement('div');
+  box.className = 'box'; box.style.minHeight = '60px'; box.textContent = $('remarks').value;
+  copy.querySelector('textarea').replaceWith(box);
+  document.body.appendChild(copy);
+  try {
+    const canvas = await html2canvas(copy, { scale: 2, scrollX: 0, scrollY: 0, windowWidth: 1000 });
+    const doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+    const k = Math.min(210 / canvas.width, 297 / canvas.height);
+    const w = canvas.width * k;
+    doc.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', (210 - w) / 2, 0, w, canvas.height * k);
+    doc.save('Interview_' + token + '.pdf');
+  } catch (e) { $('msg').textContent = 'PDF could not be made: ' + e.message; }
+  copy.remove();
+};
+</script>
+</body>
+</html>

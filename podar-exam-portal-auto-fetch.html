@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podar International School - Online Examination</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary: #7B2D8E;
+            --primary-dark: #5a1f68;
+            --secondary: #0066B2;
+            --accent: #d4af37;
+            --accent-light: #f4e4b8;
+            --bg: #faf8f5;
+            --surface: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #666666;
+            --border: #e0ddd6;
+            --success: #2d7a4f;
+            --warning: #d97706;
+            --danger: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 3px solid var(--primary);
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+        }
+
+        .school-info h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .school-info p {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .timer-display {
+            background: var(--accent-light);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.25rem;
+            border: 2px solid var(--accent);
+        }
+
+        .timer-display.warning {
+            background: #fee2e2;
+            border-color: var(--danger);
+            color: var(--danger);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        main {
+            padding: 2rem 0;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .login-card, .completion-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 2px solid var(--border);
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        label .required {
+            color: var(--danger);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(123, 45, 142, 0.3);
+        }
+
+        .btn:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #004d8a;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: #1f5a37;
+        }
+
+        .info-box {
+            background: #e0f2fe;
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+        }
+
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 1rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .exam-header {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .candidate-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .section-container {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .section-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+        }
+
+        .section-badge {
+            background: var(--accent);
+            color: var(--primary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .question-card {
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+        }
+
+        .question-number {
+            background: var(--accent-light);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.125rem;
+            color: var(--text);
+            margin-bottom: 1.25rem;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .option:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 1rem;
+            cursor: pointer;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: #e8f5e9;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons .btn {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            border: 2px solid var(--danger);
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-buttons .btn {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                   <img src="logo.jpeg" alt="Logo" width="100">
+                    <div class="school-info">
+                        <h1>PODAR INTERNATIONAL SCHOOL</h1>
+                        <p>Interview Drive - 2027</p>
+                    </div>
+                </div>
+                <div class="timer-display" id="timer" style="display: none;">
+                    ⏱️ <span id="time">30:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Login Page -->
+        <div id="loginPage" class="page active">
+            <div class="login-card">
+                <h1>Verify Your Token</h1>
+                <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">Enter your token number to start the examination</p>
+
+                <div class="info-box">
+                    ℹ️ <strong>Important:</strong> Enter the token number you received during registration. Your details will be fetched automatically.
+                </div>
+
+                <div id="errorDisplay" class="error-message" style="display: none;"></div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginToken">Token Number <span class="required">*</span></label>
+                        <input type="text" id="loginToken" required placeholder="e.g., PISL2027111" pattern="PISL2027\d{3}">
+                    </div>
+
+                    <button type="submit" class="btn" id="loginBtn">Verify & Start Exam</button>
+                </form>
+
+                <div id="loadingDisplay" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Verifying your token and fetching details...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Page -->
+        <div id="examPage" class="page">
+            <div class="exam-header">
+                <h1 style="font-family: 'Crimson Pro', serif; font-size: 2rem; color: var(--primary); margin-bottom: 1rem;">
+                    Online Aptitude Examination
+                </h1>
+                <div class="candidate-info">
+                    <div class="info-item">
+                        <div class="info-label">Token Number</div>
+                        <div class="info-value" id="candidateToken">---</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Candidate Name</div>
+                        <div class="info-value" id="candidateNameDisplay">---</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Position</div>
+                        <div class="info-value" id="candidateSubject">---</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Total Questions</div>
+                        <div class="info-value">40 Questions</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Total Marks</div>
+                        <div class="info-value">40 Marks</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Duration</div>
+                        <div class="info-value">30 Minutes</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pdfContent">
+                <div class="section-container" id="section1">
+                    <div class="section-header">
+                        <h2>Section 1: Basic English Knowledge</h2>
+                        <span class="section-badge">10 Questions | 10 Marks</span>
+                    </div>
+                    <div id="basicEnglishQuestions"></div>
+                </div>
+
+                <div class="section-container" id="section2">
+                    <div class="section-header">
+                        <h2>Section 2: Computer Knowledge</h2>
+                        <span class="section-badge">5 Questions | 5 Marks</span>
+                    </div>
+                    <div id="computerQuestions"></div>
+                </div>
+
+                <div class="section-container" id="section3">
+                    <div class="section-header">
+                        <h2>Section 3: Classroom Management</h2>
+                        <span class="section-badge">5 Questions | 5 Marks</span>
+                    </div>
+                    <div id="classroomQuestions"></div>
+                </div>
+
+                <div class="section-container" id="section4">
+                    <div class="section-header">
+                        <h2 id="subjectSectionTitle">Section 4: Subject Aptitude</h2>
+                        <span class="section-badge">20 Questions | 20 Marks</span>
+                    </div>
+                    <div id="subjectQuestions"></div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="saveAsPDF()">
+                    📄 Save as PDF
+                </button>
+                <button class="btn btn-success" onclick="submitExam()">
+                    ✅ Submit Examination
+                </button>
+            </div>
+        </div>
+
+        <!-- Completion Page -->
+        <div id="completionPage" class="page">
+            <div class="completion-card">
+                <div class="success-icon">✅</div>
+                <h1>Examination Submitted Successfully!</h1>
+                <p style="text-align: center; color: var(--text-light); margin: 1.5rem 0;">Your answers have been recorded</p>
+
+                <div class="info-box">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary); font-family: 'Crimson Pro', serif;">📋 What's Next?</h3>
+                    <ul style="margin-left: 1.5rem; line-height: 2;">
+                        <li><strong>Your exam has been submitted successfully</strong></li>
+                        <li>Results will be evaluated by the interview panel</li>
+                        <li><strong>Please proceed to the Demo Teaching Hall</strong></li>
+                        <li>For Hindi/Marathi - R. No 19</li> 
+                        <li>For SSt/IT - R. No. 20</li> 
+                        <li>For English - R. No. 12</li> 
+                        <li>For Science - R. No. 14</li> 
+                        <li>For Maths - R. No. 13</li>
+                        <li>Keep your token number ready</li>
+                        <li>Final results will be communicated after complete assessment</li>
+                    </ul>
+                </div>
+
+                <div style="background: #e0f2fe; padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--secondary); margin: 2rem 0;">
+                    <p style="margin: 0; text-align: center; font-weight: 600;">
+                        Token Number: <span style="color: var(--primary); font-size: 1.25rem;" id="completionToken">---</span>
+                    </p>
+                </div>
+
+                <p style="text-align: center; color: var(--text-light); font-size: 0.95rem; margin-top: 2rem;">
+                    Good luck with your demo teaching and interview!
+                </p>
+            </div>
+        </div>
+    </main>
+
+    
+    <script>
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyS5DnMBkpyvLr5f0AeJBH-Qp8Bpo1CR1kP1ltnUBLrqTa5-2KqB4lm1gD0kkvF2eBbIw/exec';
+        
+        let candidateData = {};
+        let examQuestions = {};
+        let answers = {};
+        let timeRemaining = 1800;
+        let timerInterval = null;
+        let examStartTime = null;
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const tokenNumber = document.getElementById('loginToken').value.toUpperCase();
+            
+            // Validate token format
+            if (!tokenNumber.match(/^PISL2027\d{3}$/)) {
+                showError('Invalid token format. Token should be like PISL2027111, PISL2027234, etc.');
+                return;
+            }
+            
+            fetchCandidateData(tokenNumber);
+        });
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorDisplay');
+            errorDiv.textContent = '❌ ' + message;
+            errorDiv.style.display = 'block';
+        }
+
+        function hideError() {
+            document.getElementById('errorDisplay').style.display = 'none';
+        }
+
+        function fetchCandidateData(token) {
+            hideError();
+            
+            // Show loading
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('loadingDisplay').style.display = 'block';
+            
+            fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'examStart', token: token }) })
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.questions) throw new Error(data.error);
+                    candidateData = data.candidate;
+                    examQuestions = data.questions;
+                    startExam();
+                })
+                .catch(error => {
+                    document.getElementById('loginForm').style.display = 'block';
+                    document.getElementById('loadingDisplay').style.display = 'none';
+                    showError(error.message || 'Unable to start the exam. Please try again.');
+                });
+        }
+
+        function startExam() {
+            document.getElementById('candidateToken').textContent = candidateData.tokenNumber;
+            document.getElementById('candidateNameDisplay').textContent = candidateData.name;
+            document.getElementById('candidateSubject').textContent = candidateData.subject;
+            document.getElementById('subjectSectionTitle').textContent = 'Section 4: ' + candidateData.subject + ' Aptitude';
+            
+            renderQuestions('basicEnglishQuestions', examQuestions.basicEnglish, 'basicEnglish');
+            renderQuestions('computerQuestions', examQuestions.computerKnowledge, 'computer');
+            renderQuestions('classroomQuestions', examQuestions.classroomManagement, 'classroom');
+            
+            const allSubjectQs = [
+                ...examQuestions.subjectEasy,
+                ...examQuestions.subjectModerate,
+                ...examQuestions.subjectDifficult
+            ];
+            renderQuestions('subjectQuestions', allSubjectQs, 'subject');
+            
+            examStartTime = new Date();
+            document.getElementById('timer').style.display = 'block';
+            startTimer();
+            showPage('examPage');
+        }
+
+        function renderQuestions(containerId, questions, prefix) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-card';
+                questionDiv.innerHTML = `
+                    <div class="question-number">Question ${index + 1}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">
+                        ${q.options.map((opt, i) => `
+                            <label class="option" onclick="selectAnswer('${prefix}', ${index}, ${i})">
+                                <input type="radio" name="${prefix}_${index}" value="${i}">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function selectAnswer(section, questionIndex, optionIndex) {
+            const key = `${section}_${questionIndex}`;
+            answers[key] = optionIndex;
+            
+            document.querySelectorAll(`input[name="${section}_${questionIndex}"]`).forEach((radio, i) => {
+                radio.parentElement.classList.toggle('selected', i === optionIndex);
+                radio.checked = (i === optionIndex);
+            });
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                const timeStr = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                document.getElementById('time').textContent = timeStr;
+                
+                if (timeRemaining <= 300) {
+                    document.getElementById('timer').classList.add('warning');
+                }
+                
+                if (timeRemaining <= 0) {
+                    alert('Time is up! The exam will be submitted automatically.');
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function saveAsPDF() {
+            const element = document.getElementById('pdfContent');
+            const opt = {
+                margin: 10,
+                filename: `Exam_${candidateData.tokenNumber}_${candidateData.name}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        let submitting = false;
+        async function submitExam() {
+            if (submitting) return;
+            if (timeRemaining > 0 && !confirm('Are you sure you want to submit? You cannot change your answers after submission.')) return;
+            submitting = true;
+            stopTimer();
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'examSubmit', token: candidateData.tokenNumber, answers: answers }) });
+                const out = await res.json();
+                if (out.result !== 'success') throw new Error(out.error);
+                document.getElementById('completionToken').textContent = candidateData.tokenNumber;
+                showPage('completionPage');
+            } catch (err) {
+                alert('Not submitted: ' + err.message + '. Do not close this page. Call the invigilator and press Submit again.');
+                submitting = false;
+            }
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        window.addEventListener('beforeunload', function(e) {
+            if (document.getElementById('examPage').classList.contains('active')) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>
