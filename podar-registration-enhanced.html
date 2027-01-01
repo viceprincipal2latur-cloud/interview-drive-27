@@ -614,7 +614,7 @@
 
         async function sendToGoogleSheets(data) {
             try {
-                const res = await fetch('https://script.google.com/macros/s/AKfycbyS5DnMBkpyvLr5f0AeJBH-Qp8Bpo1CR1kP1ltnUBLrqTa5-2KqB4lm1gD0kkvF2eBbIw/exec', { method: 'POST', body: JSON.stringify(data) });
+                const res = await fetch('https://script.google.com/macros/s/AKfycbzIrgXpMvrhXCx5JcnHYvdSQ9wZ6sRBxbV_lY6m_IYwnLycsSmDAw9xSDyMKplh5Ovs/exec', { method: 'POST', body: JSON.stringify(data) });
                 const out = await res.json();
                 if (!out.token) throw new Error(out.error);
                 localStorage.setItem('candidateToken', out.token);
